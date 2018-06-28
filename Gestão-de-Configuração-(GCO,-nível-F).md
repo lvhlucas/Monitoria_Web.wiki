@@ -86,6 +86,7 @@ ramos de funcionalidade ramos de lançamento ramos de correção
 Cada um desses ramos têm um propósito específico e estão vinculados a regras estritas sobre de quais branchs eles podem se originar e quais branchs devem ser os seus destinos de mesclagem. De nenhuma maneira estes ramos são "especiais" do ponto de vista técnico. Os tipos de branchs são classificados pela forma como usa-los. Eles normalmente seguem o plano de curso dos branchs mais velhos do Git.
 
 ** Ramos de funcionalidade**
+
 Podem se ramificar a partir de:
 
 _development_
