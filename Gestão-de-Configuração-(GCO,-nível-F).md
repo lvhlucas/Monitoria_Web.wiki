@@ -37,11 +37,6 @@ Aqui, a equipe centraliza todo o seu trabalho em um único repositório e em um 
 
 Assim, as pessoas que vão trabalhar nessa funcionalidade, poderão trabalhar independentemente dos outros, e sem se preocupar em atrapalhar o funcionamento do projeto principal. Essa dinâmica pode ser utilizada junto com a dinâmica de Pull Request para que haja maior controle do repositório.
 
-### Gitflow
-O Gitflow define um modelo voltado para as releases do projeto. Ele se baseia no trabalho de Vincent Driessen originalmente postado no seu blog, porém com algumas modificações por parte da Atlassian. Enquanto ele é um pouco mais complicado que a dinâmica de Branches de Funcionalidade, ele é bom para gerenciar grandes projetos.
-
-Nessa dinâmica, há categorias especias para cada branch. Essas categorias de branch tem significados especiais e, apenas para enumerar aqui, elas são: branch principal (master), branch de desenvolvimento, branches de releases, de funcionalidades e de reparos. Como é possível notar, essas novas branches adicionam uma certa complexidade. E por isso é normalmente usada com equipes mais experientes e projetos mais robustos.
-
 ### Fork
 Nessa dinâmica, ao invés de todo o código do projeto estar centralizado em um único repositório, cada contribuidor tem o seu repositório. Sendo que existe um repositório oficial que está em posse dos mantenedores oficiais do projeto. Essa dinâmica combina muito com projetos open source, pois enquanto mantém o controle da versão oficial é possível aceitar contribuições de várias partes.
 
@@ -51,7 +46,7 @@ Esse workflow existe para ser combinado com alguns dos outros já citados. Ele a
 As pull request também são um ótimo meio de discutir sobre o código, já que referenciam mudanças específicas no projeto. A equipe pode então discutir a contribuição de João e, se necessário, fazer mudanças ao código. E somente quando tudo estiver correto, a pull request será aceita, sendo feito, então, um merge da branch de João à branch master.
 
 ## Política de trabalho
-Após uma introdução apresentando alguns conceitos e motivos, vamos de cabeça para o modelo de desenvolvimento. O modelo que eu vou apresentar aqui nada mais é do que um conjunto de procedimentos que cada membro da equipe tem que seguir a fim de chegar a um processo de desenvolvimento de software gerenciado. Ele é completamente baseado no [Successful git branching model](https://nvie.com/posts/a-successful-git-branching-model/) e usa do conceito de GitFlow citado acma, nós gostamos bastante da separação e simplicidade como ele é explicado/funciona, por tanto tentaremos segui-lo da melhor forma.
+Após uma introdução apresentando alguns conceitos e motivos, vamos de cabeça para o modelo de desenvolvimento. O modelo que eu vou apresentar aqui nada mais é do que um conjunto de procedimentos que cada membro da equipe tem que seguir a fim de chegar a um processo de desenvolvimento de software gerenciado.
 
 ### Descentralizado, mas centralizado
 Na configuração de repositório que usamos e que funciona bem com este modelo de ramificação, existe apenas um repositório "verdadeiramente" central. Note que este repositório é considerado o único central (desde Git é um DVCS, não existe tal coisa como um repositório central, a nível técnico). Vamos nos referir a este repositório como origin, uma vez que este nome é familiar a todos os utilizadores do Git.
@@ -154,7 +149,7 @@ Também vamos utilizar Pull Requests para controlar a revisão de cada funcional
 
 E assim sucessivamente.
 
-Os usuários desenvolvem as funcionalidades em suas branchs, que são atualizadas constantemente. À cada commit realizado em qualquer branch, o sistema de CI (integração contínua) AppVeyor executa o processo de build e envia uma notificação via Slack para todos os membros do projeto, informando o status da build (completed, failed) e informações da respeito da compilação(no AppVeyor).
+Os usuários desenvolvem as funcionalidades em suas branchs, que são atualizadas constantemente. À cada commit realizado em qualquer branch, o sistema de CI (integração contínua) Travis executa o processo de build e envia uma notificação via Slack para todos os membros do projeto, informando o status da build (completed, failed) e informações da respeito da compilação(no Travis).
 
 Ao finalizar a linha de trabalho de uma branch, é feito um Pull Request no GitHub, solicitando o merge da branch usada com o seu respectivo destino. Tal merge deve ser autorizado pelo admnistrador do sistema, e só é possível se a branch de funcionalidade estiver com um estado de build completed no Travis.
 
@@ -165,5 +160,3 @@ Como ferramentas utilizamos um repositório no GitHub, para que todos os membros
 Integrado ao GitHub usamos a ferramenta de integração continua chamado de Travis. Esta ferramenta implementa ao nosso projeto a RAP 10 (O processo planejado para o projeto é executado).
 
 A RAP 8 estabelece que "A comunicação entre as partes interessadas no processo é planejada e executada de forma a garantir o seu envolvimento". Logo, para comunicação da equipe utilizamos o Slack um sistema de mensagens que está integrado ao Travis, sendo assim, atualizações no repositório que gerem build, como commit, merge e pull request, geram uma mensagem de notificação que é enviada a todos os componentes da equipe, informando o status (completed ou failed) e também qual alteração foi feita.
-
-Com o lançamento da aba Projects no GitHub, passamos a usar esta como um canvas para registrar e facilitar a identificação de tarefas pendentes, projetos futuros e possíveis melhorias no sistema, utilizando o sistema de Cards para ainda gerar informações sobre o andamento total dos projetos abertos.
