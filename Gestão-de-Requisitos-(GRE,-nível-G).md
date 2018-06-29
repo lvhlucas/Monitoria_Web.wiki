@@ -78,10 +78,28 @@ As especificações são resultado da implementação dos RAP's 11 (Os requisito
 Temos as seguintes classes:
 
 Professor: Representa um professor do IFES campus Serra, pode ou não estar na comissão de monitorias.
+
 VagaMonitor: Representa uma monitoria pedida por um professor do ifes.
+
 ProcessoSeletivo: Define as datas das etapas do processo para requisição de monitores por parte dos professor como para os alunos se tornarem candidatos.
+
 Curso: Representa todos os cursos disponíveis no IFES campus Serra.
+
 Materia: Representa todos as matérias relacionadas a algum determinado curso do IFES campus Serra.
+
 Usuario: Representa um usuário do sistema.
+
 Pessoa: Representa todas as informações pessoais dos usuários do sistema.
-Aluno: 
+
+Aluno: Representa um aluno do IFES campus Serra que está cadastrado no sistema.
+
+Monitor: Associa um aluno, agora monitor, a uma monitoria(VagaMonitoria) como também os registros de atendimento realizados.
+
+RegistroAtendimento: Representa um atendimento realizado por um monitor.
+
+PedidoMonitor: É um pedido feito por alunos para monitorias.
+
+Candidato: Associa um aluno a uma vaga de monitoria como candidato.
+
+## Diagramas de caso de uso
+![](https://github.com/lvhlucas/Sistema-Monitoria/blob/master/Imagens_Diagramas/diagrama_de_casos_de_uso.png)
